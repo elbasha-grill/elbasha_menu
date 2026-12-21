@@ -594,7 +594,7 @@ window.MENU = [
   },
   {
     "id": "savory",
-    "title": "الفطير المالح",
+    "title": "الفطير الحادق",
     "groups": [
       {
         "kind": "cards",
