@@ -216,13 +216,18 @@
 
   function getType() {
     var r = document.querySelector('input[name="otype"]:checked');
-    return r ? r.value : 'استلام من المطعم';
+    return r ? r.value : 'تيك أواي';
   }
   document.querySelectorAll('input[name="otype"]').forEach(function (r) {
     r.addEventListener('change', function () {
-      var d = getType() === 'توصيل';
+      var t = getType();
+      var d = t === 'توصيل';
+      var s = t === 'صالة';
       $('#fAddr').hidden = !d;
+      $('#fTable').hidden = !s;
+      $('#fName').placeholder = s ? 'اسم العميل' : 'الاسم (اختياري)';
       if (d) $('#fAddr').focus();
+      else if (s) $('#fTable').focus();
       $('#err').textContent = '';
     });
   });
@@ -242,10 +247,11 @@
 
   /* ---------- whatsapp message ---------- */
   function buildMsg() {
-    var type = getType(), name = $('#fName').value.trim(), addr = $('#fAddr').value.trim(), note = $('#fNote').value.trim();
+    var type = getType(), name = $('#fName').value.trim(), table = $('#fTable').value.trim(), addr = $('#fAddr').value.trim(), note = $('#fNote').value.trim();
     var L = ['طلب جديد من منيو مشويات الباشا', ''];
     if (name) L.push('الاسم: ' + name);
     L.push('نوع الطلب: ' + type);
+    if (type === 'صالة') L.push('رقم الترابيزة: ' + table);
     if (type === 'توصيل') L.push('العنوان: ' + addr);
     L.push('', 'الأصناف:');
     var i = 0;
@@ -264,9 +270,20 @@
   $('#sendWa').addEventListener('click', function () {
     if (!totals().c) return;
     var err = $('#err');
-    if (getType() === 'توصيل' && !$('#fAddr').value.trim()) {
+    var type = getType();
+    if (type === 'توصيل' && !$('#fAddr').value.trim()) {
       err.textContent = 'من فضلك اكتب العنوان للتوصيل';
       $('#fAddr').focus();
+      return;
+    }
+    if (type === 'صالة' && !$('#fTable').value.trim()) {
+      err.textContent = 'من فضلك اكتب رقم الترابيزة';
+      $('#fTable').focus();
+      return;
+    }
+    if (type === 'صالة' && !$('#fName').value.trim()) {
+      err.textContent = 'من فضلك اكتب اسم العميل';
+      $('#fName').focus();
       return;
     }
     err.textContent = '';

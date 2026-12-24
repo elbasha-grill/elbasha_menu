@@ -106,10 +106,12 @@
 
         <div class="form" id="orderForm">
           <div class="seg" role="radiogroup" aria-label="نوع الطلب">
-            <label><input type="radio" name="otype" value="استلام من المطعم" checked><span>استلام من المطعم</span></label>
+            <label><input type="radio" name="otype" value="تيك أواي" checked><span>تيك أواي</span></label>
             <label><input type="radio" name="otype" value="توصيل"><span>توصيل</span></label>
+            <label><input type="radio" name="otype" value="صالة"><span>صالة</span></label>
           </div>
           <input type="text" id="fName" placeholder="الاسم (اختياري)" autocomplete="name">
+          <input type="text" id="fTable" placeholder="رقم الترابيزة" inputmode="numeric" hidden>
           <textarea id="fAddr" rows="2" placeholder="العنوان بالتفصيل" hidden></textarea>
           <textarea id="fNote" rows="2" placeholder="ملاحظات على الطلب (اختياري)"></textarea>
         </div>
