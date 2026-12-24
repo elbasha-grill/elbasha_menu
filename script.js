@@ -225,7 +225,10 @@
       var s = t === 'صالة';
       $('#fAddr').hidden = !d;
       $('#fTable').hidden = !s;
-      $('#fName').placeholder = s ? 'اسم العميل' : 'الاسم (اختياري)';
+      $('#fTable').required = s;
+      $('#fName').required = s;
+      $('#fAddr').required = d;
+      $('#fName').placeholder = s ? 'اسم العميل (إجباري)' : 'الاسم (اختياري)';
       if (d) $('#fAddr').focus();
       else if (s) $('#fTable').focus();
       $('#err').textContent = '';
@@ -251,7 +254,7 @@
     var L = ['طلب جديد من منيو مشويات الباشا', ''];
     if (name) L.push('الاسم: ' + name);
     L.push('نوع الطلب: ' + type);
-    if (type === 'صالة') L.push('رقم الترابيزة: ' + table);
+    if (type === 'صالة') L.push('رقم الطاولة: ' + table);
     if (type === 'توصيل') L.push('العنوان: ' + addr);
     L.push('', 'الأصناف:');
     var i = 0;
@@ -276,15 +279,23 @@
       $('#fAddr').focus();
       return;
     }
-    if (type === 'صالة' && !$('#fTable').value.trim()) {
-      err.textContent = 'من فضلك اكتب رقم الترابيزة';
-      $('#fTable').focus();
-      return;
-    }
-    if (type === 'صالة' && !$('#fName').value.trim()) {
-      err.textContent = 'من فضلك اكتب اسم العميل';
-      $('#fName').focus();
-      return;
+    if (type === 'صالة') {
+      var rawTable = $('#fTable').value.trim().replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); });
+      if (!rawTable) {
+        err.textContent = 'من فضلك اكتب رقم الطاولة';
+        $('#fTable').focus();
+        return;
+      }
+      if (!/^\d+$/.test(rawTable) || parseInt(rawTable, 10) <= 0) {
+        err.textContent = 'من فضلك اكتب رقم طاولة صحيح';
+        $('#fTable').focus();
+        return;
+      }
+      if (!$('#fName').value.trim()) {
+        err.textContent = 'من فضلك اكتب اسم العميل';
+        $('#fName').focus();
+        return;
+      }
     }
     err.textContent = '';
     var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMsg());
